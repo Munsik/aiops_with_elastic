@@ -1,21 +1,43 @@
-MIT License
+Copyright (c) 2026 Munsik Kim. All rights reserved.
 
-Copyright (c) 2026 moon
+This repository and the materials it contains (including slides, text,
+diagrams, illustrations, scenarios, code samples, and the rendered pages
+published through GitHub Pages) are made publicly visible solely to deliver
+workshop content. Public visibility does not grant any license.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permitted:
+  - Viewing the materials for personal, non-commercial study by workshop
+    participants.
+  - Keeping a local copy for that personal study.
+  - Brief quotation with clear attribution to the author.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Not permitted without prior written permission from the author:
+  - Copying, republishing, or redistributing the materials in whole or in
+    part, in any form or medium.
+  - Modifying, translating, adapting, or otherwise creating derivative works.
+  - Using the materials, in whole or in part, for training, seminars,
+    workshops, sales, or other commercial or organizational purposes.
+  - Collecting or using the materials as training data for machine learning
+    or AI systems.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Code snippets (ES|QL queries, YAML, API examples) are illustrative examples
+provided "AS IS", without warranty of any kind. The author is not liable for
+any damage arising from their use.
+
+Elastic, Elasticsearch, Kibana, and related logos are trademarks of
+Elastic N.V. in the U.S. and other countries. Their use here does not imply
+endorsement and no rights to these marks are granted.
+
+----------------------------------------------------------------------------
+
+Copyright (c) 2026 김문식(Munsik Kim). 모든 권리 보유.
+
+이 저장소와 GitHub Pages로 게시된 자료(슬라이드, 텍스트, 다이어그램,
+일러스트, 시나리오, 코드 예시 포함)는 워크숍 자료 제공을 위해 공개 상태로
+둔 것이며, 공개되어 있다는 사실이 이용 허락을 뜻하지 않습니다.
+
+허용: 워크숍 참가자의 비상업적 개인 학습을 위한 열람과 로컬 사본 보관,
+      출처를 밝힌 짧은 인용.
+금지: 작성자의 사전 서면 동의 없는 복제·재게시·재배포, 수정·번역·편집 등
+      2차 저작물 작성, 교육·세미나·영업 등 조직적·상업적 재사용,
+      AI 학습 데이터로의 수집 및 사용.
