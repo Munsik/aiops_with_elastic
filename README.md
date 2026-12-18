@@ -7,6 +7,8 @@
 
 Elastic **Workflows · Agent Builder · Context Engine** 핸즈온 워크숍(L200/L300) 발표 및 실습 안내 자료입니다.
 
+[Engineering Notes](https://munsik.github.io/engineering-notes/) · [Agent Builder와 Workflows 운영](https://munsik.github.io/engineering-notes/search/09-agents-in-production/) · [워크숍 안내](https://munsik.github.io/engineering-notes/workshops/#aiops)
+
 ## 워크숍 자료 보기
 
 - 발표 자료: https://munsik.github.io/aiops_with_elastic/workflows_agentbuilder_workshop.html
@@ -39,6 +41,8 @@ Elastic **Workflows · Agent Builder · Context Engine** 핸즈온 워크숍(L20
 
 <details>
 <summary>English</summary>
+
+[Engineering Notes](https://munsik.github.io/engineering-notes/en/) · [Operating Agent Builder and Workflows](https://munsik.github.io/engineering-notes/en/search/09-agents-in-production/) · [Workshop information](https://munsik.github.io/engineering-notes/en/workshops/#aiops)
 
 **This repository is not open source.** It is public only so the workshop deck can be served through GitHub Pages. Public visibility does not grant any license.
 
