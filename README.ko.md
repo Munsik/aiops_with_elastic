@@ -4,10 +4,25 @@
 
 [워크숍 슬라이드 열기](https://munsik.github.io/aiops_with_elastic/workflows_agentbuilder_workshop.html)
 
-가상의 장애 상황을 따라가며 Elastic Workflows, Agent Builder, Context Engine을 익히는 L200/L300 워크숍입니다. 슬라이드에 실습 안내가 들어 있습니다. 자료를 열어도 실습 환경이 자동으로 만들어지지는 않습니다.
+Elastic Workflows, Agent Builder, Context Engine을 다루는 L200/L300 워크숍입니다. 주문 API에서 HTTP 504 오류가 급증하는 가상의 장애를 첫 로그 쿼리부터 승인을 거친 조치까지 따라갑니다.
+
+슬라이드는 한국어이고 모두 109장입니다. 8개 파트, 실습 5개, 부록으로 구성했습니다.
+
+| 파트 | 주제 | 실습 |
+|---|---|---|
+| 1 | 로그: ES\|QL, 쿼리 시점 파싱, View | 1 |
+| 2 | 메트릭: time series data stream, Prometheus, PromQL | 2 |
+| 3 | Workflows와 Agent Builder를 이용한 원인 분석 | 3 |
+| 4 | Workflow, agent, tool 설계와 평가 | |
+| 5 | 담당자 승인을 거치는 조치 | 4 |
+| 6 | Context Engine으로 컨텍스트 만들기 | 5 |
+| 7 | 운영, 보안 검토, 거버넌스 | |
+| 8 | 첫 시나리오 고르기와 Q&A | |
+
+실습 순서는 슬라이드에 있습니다. 실습 환경은 워크숍 때 따로 제공합니다.
 
 > [!IMPORTANT]
-> 워크숍 참가자를 위한 자료입니다. GitHub Pages로 슬라이드를 제공하기 위해 공개한 저장소이며 오픈소스가 아닙니다. [이용 조건](LICENSE)을 확인해 주세요.
+> 워크숍 참가자를 위한 자료입니다. GitHub Pages로 슬라이드를 제공하려고 저장소를 공개했지만 오픈소스는 아닙니다. [이용 조건](LICENSE)을 확인해 주세요.
 
 ## 슬라이드 보는 법
 
@@ -19,8 +34,8 @@
 
 참가자는 개인적인 비상업 학습과 복습을 위해 자료를 열람하고 로컬 사본을 보관할 수 있습니다. 출처를 밝힌 짧은 인용도 가능합니다. 일부라도 복제, 재게시, 재배포, 번역, 편집하거나 교육·세미나·영업·AI 학습에 쓰려면 저자의 사전 서면 허가가 필요합니다.
 
-장애 사례, 서비스명, IP 주소와 수치는 모두 가상입니다. 예제의 동작은 보증하지 않습니다. 기능의 정식 출시 여부와 지원 범위는 사용 중인 버전과 배포 방식(Elastic Cloud Hosted, Serverless, 자체 구축)에 맞춰 [Elastic 공식 문서](https://www.elastic.co/docs)에서 확인하세요.
+장애 사례, 서비스명, IP 주소와 수치는 모두 가상입니다. 사용 중인 Elastic Cloud Hosted나 self-managed 버전에서 기능이 GA인지는 [Elastic 공식 문서](https://www.elastic.co/docs)에서 확인하세요.
 
-저자가 개인적으로 준비한 교육 자료이며 Elastic의 공식 문서나 지원 약속을 대신하지 않습니다. Elastic, Elasticsearch, Kibana와 관련 로고는 미국 및 기타 국가에서 Elastic N.V.의 상표입니다.
+직접 준비한 교육 자료이며 Elastic 공식 문서는 아닙니다. Elastic, Elasticsearch, Kibana와 관련 로고는 미국 및 기타 국가에서 Elastic N.V.의 상표입니다.
 
 **문의** · 김문식 (Munsik Kim), Principal Solutions Architect, Elastic Korea
