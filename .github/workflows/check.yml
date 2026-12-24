@@ -1,0 +1,31 @@
+name: Check the slides
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  deck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts --no-fund --no-audit playwright@1.66.1
+      - name: Open every slide by keyboard and by touch in Chrome
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/server.log" 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ -o /dev/null
+          mkdir -p "$RUNNER_TEMP/shots"
+          SHOTS="$RUNNER_TEMP/shots" node tests/deck.cjs http://127.0.0.1:8000/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-screens
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 7

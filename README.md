@@ -11,7 +11,7 @@ This L200/L300 workshop uses a fictional incident to teach Elastic Workflows, Ag
 
 ## Follow along
 
-For offline study, save [the HTML file](docs/workflows_agentbuilder_workshop.html) and open it in a browser. Use `→` or `Space` to advance, `←` to go back, `G` for the contents and `F` for full screen.
+For offline study, save [the HTML file](docs/workflows_agentbuilder_workshop.html) and open it in a browser. Use `→` or `Space` to advance, `←` to go back, `G` for the contents and `F` for full screen. On a phone or tablet, swipe to change slides and tap the slide number at the top right for the contents.
 
 [Engineering Notes](https://munsik.github.io/engineering-notes/en/) · [Operating Agent Builder and Workflows](https://munsik.github.io/engineering-notes/en/search/09-agents-in-production/) · [Workshop guide](https://munsik.github.io/engineering-notes/en/workshops/#aiops)
 
