@@ -64,7 +64,7 @@
 
 <style id="base">
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+html{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 body{
   width:1280px;height:720px;overflow:hidden;position:absolute;
   background:var(--bg);color:var(--text);
@@ -178,7 +178,7 @@ mark{background:var(--accent-soft);color:var(--text);padding:0 4px;border-radius
 /* ── 발표 UI ── */
 .deck-ui{position:fixed;z-index:60;font-family:var(--font-en);color:var(--text-3)}
 #progress{left:0;bottom:0;height:3px;background:var(--accent);width:0;transition:width .25s ease;position:fixed;z-index:70}
-#hud{right:14px;top:12px;font-size:12px;letter-spacing:.08em;opacity:.7}
+#hud{right:14px;top:12px;font-size:12px;letter-spacing:.08em;opacity:.7;cursor:pointer}
 #notes{left:0;right:0;bottom:0;max-height:38%;overflow:auto;padding:18px 26px;
   background:var(--bg-alt);border-top:1px solid var(--card-border);
   font-family:var(--font-kr);font-size:15px;line-height:1.6;color:var(--text-2);display:none;white-space:pre-wrap}
@@ -195,6 +195,12 @@ mark{background:var(--accent-soft);color:var(--text);padding:0 4px;border-radius
 .jt-t{font-family:var(--font-kr);font-size:14px;color:var(--text);margin-top:5px;line-height:1.35;
   word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #help{inset:auto 14px 14px auto;font-size:11px;opacity:.45}
+@media (hover:none) and (pointer:coarse){
+  #hud{right:0;top:0;z-index:62;padding:16px 20px 44px 70px;font-size:22px}
+  #jump h4{font-size:24px}
+  #jump-grid{grid-template-columns:repeat(3,1fr)}
+  .jt{padding:20px}.jt-n{font-size:20px}.jt-t{font-size:24px}
+}
 </style>
 <style id="pack">
 :root{
@@ -5188,7 +5194,7 @@ canvas.dotbg{position:absolute;pointer-events:none;z-index:0}
 <div id="progress"></div>
 <div id="hud" class="deck-ui"><span id="hud-n">1</span> / <span id="hud-t">1</span></div>
 <div id="notes" class="deck-ui"></div>
-<div id="jump" class="deck-ui"><h4>슬라이드 이동 — 숫자 클릭 또는 G로 닫기</h4><div id="jump-grid"></div></div>
+<div id="jump" class="deck-ui"><h4>슬라이드 이동 · 숫자를 누르거나 G로 닫기</h4><div id="jump-grid"></div></div>
 <div id="help" class="deck-ui">← → 이동 · T 필름스트립 · G 목차 · F 전체화면 · S 애니메이션 끄기 · H UI 숨김</div>
 
 <script type="application/json" id="notes-data">{}</script>
@@ -5896,6 +5902,29 @@ window.ISO = (function () {
         el.style.visibility = el.style.visibility === 'hidden' ? '' : 'hidden'; });
     }
   });
+  /* 터치: 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전. 확대해서 보는 중에는 화면 이동으로 둔다. */
+  var touch = null;
+  addEventListener('touchstart', function(e){
+    var zoomed = window.visualViewport && visualViewport.scale > 1.05;
+    touch = MODE !== 'audience' || zoomed || e.touches.length !== 1 || e.target.closest('.deck-ui, .deck-film, input, select, [data-nostep]') ? null
+      : { x:e.touches[0].clientX, y:e.touches[0].clientY };
+  }, {passive:true});
+  addEventListener('touchend', function(e){
+    if (!touch || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < innerWidth * .08 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next(); else prev();
+    if (e.cancelable) e.preventDefault();
+  });
+  addEventListener('touchcancel', function(){ touch = null; });
+  /* 오른쪽 위 쪽 번호를 누르면 목차 */
+  var hudBtn = document.getElementById('hud');
+  if (hudBtn) {
+    hudBtn.setAttribute('role', 'button'); hudBtn.setAttribute('tabindex', '0'); hudBtn.setAttribute('aria-label', '목차 열기');
+    hudBtn.addEventListener('click', function(){ toggleJump(); });
+    hudBtn.addEventListener('keydown', function(e){ if (e.key === 'Enter') { toggleJump(); e.preventDefault(); } });
+  }
   addEventListener('click', function(e){
     if (MODE !== 'audience') return;
     if (e.target.closest('.deck-ui, .deck-film, a, button, input, label, select, [data-nostep]')) return;

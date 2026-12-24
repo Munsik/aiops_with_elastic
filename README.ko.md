@@ -11,7 +11,7 @@
 
 ## 슬라이드 보는 법
 
-오프라인에서 복습하려면 [HTML 파일](docs/workflows_agentbuilder_workshop.html)을 저장해 브라우저로 여세요. `→` 또는 `Space`로 다음 장, `←`로 이전 장으로 이동합니다. `G`는 목차, `F`는 전체 화면입니다.
+오프라인에서 복습하려면 [HTML 파일](docs/workflows_agentbuilder_workshop.html)을 저장해 브라우저로 여세요. `→` 또는 `Space`로 다음 장, `←`로 이전 장으로 이동합니다. `G`는 목차, `F`는 전체 화면입니다. 휴대폰과 태블릿에서는 좌우로 밀어 넘기고, 오른쪽 위 슬라이드 번호를 누르면 목차가 열립니다.
 
 [Engineering Notes](https://munsik.github.io/engineering-notes/) · [Agent Builder와 Workflows 운영](https://munsik.github.io/engineering-notes/search/09-agents-in-production/) · [워크숍 안내](https://munsik.github.io/engineering-notes/workshops/#aiops)
 
